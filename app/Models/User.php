@@ -45,4 +45,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function campaigns()
+    {
+        return $this->hasMany(Campaign::class, 'created_by');
+    }
+
+    public function joinedCampaigns()
+    {
+        return $this->belongsToMany(Campaign::class, 'campaign_volunteers');
+    }
 }
